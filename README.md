@@ -1,4 +1,4 @@
-# worktrail
+# WorkTrail
 
 A TODO list and work log shared by all the Claude Code sessions of one person. Sessions add, claim and close items
 through one small CLI; closing an item needs evidence. A nightly delta refresh imports what you did from Claude Code
@@ -74,7 +74,7 @@ Sources (`"sources"` in config.json):
 | `transcripts` | a row per Claude Code session (first ask, tasks done, commits and PRs made), a row per skill, tool script or deep-dive file it created, and every session task (`extract_todos.py`) | `~/.claude/projects` (or `CLAUDE_CONFIG_DIR`) |
 | `kiro` | a row per Kiro CLI chat; its asks feed the journal too | the Kiro CLI database (`TRACKER_KIRO_DB`) |
 | `git` | a row per repo per day of your commits | `"repos"` |
-| `github` | PRs opened, merged and reviewed, issues opened and closed by you (`import/github_fetch.py`, GET requests only) | `gh auth login` |
+| `github` | PRs opened, merged and reviewed, issues opened and closed by you (`import/github_fetch.py`, GET requests only; a closed issue counts when you were involved in it) | `gh auth login` |
 | `achievements` | dated lines `- [YYYY-]MM-DD [tag] text` under `## Section` headings of a Markdown file | `"achievements"` |
 
 Default: `transcripts` and `kiro`; `git` alone for `"profile": "personal"`. The journal runs after the sources unless you pass `--no-llm`.

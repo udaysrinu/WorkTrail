@@ -1,4 +1,4 @@
-# work-tracker
+# worktrail
 
 A TODO list and work log shared by all the Claude Code sessions of one person. Sessions add, claim and close items
 through one small CLI; closing an item needs evidence. A nightly delta refresh imports what you did from Claude Code
@@ -123,13 +123,13 @@ cron (Linux or macOS). cron starts with a minimal `PATH`, so set one that finds 
 
 ```
 PATH=/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin
-45 23 * * * python3 -I /path/to/work-tracker/refresh.py --home "$HOME/work-log" >> "$HOME/work-log/import/cron.log" 2>&1
+45 23 * * * python3 -I /path/to/worktrail/refresh.py --home "$HOME/work-log" >> "$HOME/work-log/import/cron.log" 2>&1
 ```
 
 launchd (macOS). Set the three variables, then paste the block. It runs at 23:45 with your current `PATH` and umask 077:
 
 ```sh
-CODE=/path/to/work-tracker; TRACKER_HOME=$HOME/work-log; LABEL=com.$USER.work-tracker-refresh
+CODE=/path/to/worktrail; TRACKER_HOME=$HOME/work-log; LABEL=com.$USER.work-tracker-refresh
 (umask 077; mkdir -p "$TRACKER_HOME/import"); cat > ~/Library/LaunchAgents/$LABEL.plist <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

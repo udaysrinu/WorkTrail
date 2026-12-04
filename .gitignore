@@ -1,0 +1,17 @@
+# Data and personal files of a tracker home. Never commit them (README: Privacy).
+config.json
+todo.json
+todo.json.lock
+todo.log
+TODO.md
+WORKLOG.md
+dashboard.html
+import/*.jsonl
+import/*.json
+import/*.log
+import/*.lock
+import/refresh/
+.todo.*
+.render.*
+.state.*
+__pycache__/

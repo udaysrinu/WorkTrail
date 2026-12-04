@@ -1,0 +1,797 @@
+{
+ "next": 42,
+ "items": [
+  {
+   "id": "T-0001",
+   "title": "Opened PR example-org/widgets#101: Add CSV export to the report page",
+   "kind": "task",
+   "status": "done",
+   "owner": "refresh",
+   "category": "pr",
+   "links": [
+    "https://github.com/example-org/widgets/pull/101"
+   ],
+   "notes": [],
+   "evidence": "Opened PR example-org/widgets#101: Add CSV export to the report page",
+   "created": "2026-11-16 10:12",
+   "updated": "2026-11-16 10:12",
+   "updated_by": "refresh",
+   "source": "gh:pr:example-org/widgets#101:opened",
+   "history": [
+    "2026-11-16 10:12 refresh: imported from sample"
+   ],
+   "closed": "2026-11-16 10:12"
+  },
+  {
+   "id": "T-0002",
+   "title": "Session widgets: add a CSV export to the report page",
+   "kind": "task",
+   "status": "done",
+   "owner": "refresh",
+   "category": "session",
+   "links": [],
+   "notes": [],
+   "evidence": "09:05 to 11:40; 3 tasks done; PRs opened: 1",
+   "created": "2026-11-16 11:40",
+   "updated": "2026-11-16 11:40",
+   "updated_by": "refresh",
+   "source": "tx:session:a1b2c3d4",
+   "history": [
+    "2026-11-16 11:40 refresh: imported from sample"
+   ],
+   "closed": "2026-11-16 11:40"
+  },
+  {
+   "id": "T-0003",
+   "title": "widgets: 3 commits (Add CSV export, …)",
+   "kind": "task",
+   "status": "done",
+   "owner": "refresh",
+   "category": "commit",
+   "links": [],
+   "notes": [],
+   "evidence": "Add CSV export; Stream rows to the file; Add export button",
+   "created": "2026-11-16 17:30",
+   "updated": "2026-11-16 17:30",
+   "updated_by": "refresh",
+   "source": "git:widgets:2026-11-16",
+   "history": [
+    "2026-11-16 17:30 refresh: imported from sample"
+   ],
+   "closed": "2026-11-16 17:30"
+  },
+  {
+   "id": "T-0004",
+   "title": "Reviewed PR example-org/widgets#98: Retry the flaky upload test",
+   "kind": "task",
+   "status": "done",
+   "owner": "refresh",
+   "category": "pr-review",
+   "links": [
+    "https://github.com/example-org/widgets/pull/98"
+   ],
+   "notes": [],
+   "evidence": "Reviewed PR example-org/widgets#98: Retry the flaky upload test",
+   "created": "2026-11-17 09:20",
+   "updated": "2026-11-17 09:20",
+   "updated_by": "refresh",
+   "source": "gh:review:example-org/widgets#98:2026-11-17",
+   "history": [
+    "2026-11-17 09:20 refresh: imported from sample"
+   ],
+   "closed": "2026-11-17 09:20"
+  },
+  {
+   "id": "T-0005",
+   "title": "Traced the slow report query to a missing index and wrote up the fix",
+   "kind": "task",
+   "status": "done",
+   "owner": "main",
+   "category": "deep-dive",
+   "links": [],
+   "notes": [],
+   "evidence": "p95 from 2.4 s to 0.3 s with the new index",
+   "created": "2026-11-17 14:05",
+   "updated": "2026-11-17 14:05",
+   "updated_by": "main",
+   "source": "journal:a1b2c3d4:2026-11-17:1",
+   "history": [
+    "2026-11-17 14:05 main: imported from sample"
+   ],
+   "closed": "2026-11-17 14:05"
+  },
+  {
+   "id": "T-0006",
+   "title": "Merged PR example-org/widgets#101: Add CSV export to the report page",
+   "kind": "task",
+   "status": "done",
+   "owner": "refresh",
+   "category": "pr",
+   "links": [
+    "https://github.com/example-org/widgets/pull/101"
+   ],
+   "notes": [],
+   "evidence": "Merged PR example-org/widgets#101: Add CSV export to the report page",
+   "created": "2026-11-18 10:00",
+   "updated": "2026-11-18 10:00",
+   "updated_by": "refresh",
+   "source": "gh:pr:example-org/widgets#101:merged",
+   "history": [
+    "2026-11-18 10:00 refresh: imported from sample"
+   ],
+   "closed": "2026-11-18 10:00"
+  },
+  {
+   "id": "T-0007",
+   "title": "Opened issue example-org/widgets#104: Export drops rows with empty dates",
+   "kind": "task",
+   "status": "done",
+   "owner": "refresh",
+   "category": "issue",
+   "links": [
+    "https://github.com/example-org/widgets/issues/104"
+   ],
+   "notes": [],
+   "evidence": "Opened issue example-org/widgets#104: Export drops rows with empty dates",
+   "created": "2026-11-18 15:45",
+   "updated": "2026-11-18 15:45",
+   "updated_by": "refresh",
+   "source": "gh:issue:example-org/widgets#104:opened",
+   "history": [
+    "2026-11-18 15:45 refresh: imported from sample"
+   ],
+   "closed": "2026-11-18 15:45"
+  },
+  {
+   "id": "T-0008",
+   "title": "Wrote the release notes for 1.4",
+   "kind": "task",
+   "status": "done",
+   "owner": "docs",
+   "category": "doc",
+   "links": [],
+   "notes": [],
+   "evidence": "docs session 5e6f7a8b task #1",
+   "created": "2026-11-19 11:10",
+   "updated": "2026-11-19 11:10",
+   "updated_by": "docs",
+   "source": "todo:5e6f7a8b:1",
+   "history": [
+    "2026-11-19 11:10 docs: imported from sample"
+   ],
+   "closed": "2026-11-19 11:10"
+  },
+  {
+   "id": "T-0009",
+   "title": "Built a script that checks for broken links in the docs",
+   "kind": "task",
+   "status": "done",
+   "owner": "docs",
+   "category": "tooling",
+   "links": [],
+   "notes": [],
+   "evidence": "Built a script that checks for broken links in the docs",
+   "created": "2026-11-19 16:20",
+   "updated": "2026-11-19 16:20",
+   "updated_by": "docs",
+   "source": "journal:5e6f7a8b:2026-11-19:1",
+   "history": [
+    "2026-11-19 16:20 docs: imported from sample"
+   ],
+   "closed": "2026-11-19 16:20"
+  },
+  {
+   "id": "T-0010",
+   "title": "Ran the monthly dependency upgrade",
+   "kind": "task",
+   "status": "done",
+   "owner": "main",
+   "category": "ops",
+   "links": [],
+   "notes": [],
+   "evidence": "12 packages upgraded, tests green",
+   "created": "2026-11-20 12:00",
+   "updated": "2026-11-20 12:00",
+   "updated_by": "main",
+   "source": "ach:0001",
+   "history": [
+    "2026-11-20 12:00 main: imported from sample"
+   ],
+   "closed": "2026-11-20 12:00"
+  },
+  {
+   "id": "T-0011",
+   "title": "Replied to the question about export limits",
+   "kind": "reply",
+   "status": "done",
+   "owner": "main",
+   "category": "comms",
+   "links": [],
+   "notes": [],
+   "evidence": "answered in the project chat: 100k rows per file",
+   "created": "2026-11-20 18:10",
+   "updated": "2026-11-20 18:10",
+   "updated_by": "main",
+   "history": [
+    "2026-11-20 18:10 main: added"
+   ],
+   "closed": "2026-11-20 18:10"
+  },
+  {
+   "id": "T-0012",
+   "title": "Opened PR example-org/widgets#106: Keep rows with empty dates in the export",
+   "kind": "task",
+   "status": "done",
+   "owner": "refresh",
+   "category": "pr",
+   "links": [
+    "https://github.com/example-org/widgets/pull/106"
+   ],
+   "notes": [],
+   "evidence": "Opened PR example-org/widgets#106: Keep rows with empty dates in the export",
+   "created": "2026-11-23 09:40",
+   "updated": "2026-11-23 09:40",
+   "updated_by": "refresh",
+   "source": "gh:pr:example-org/widgets#106:opened",
+   "history": [
+    "2026-11-23 09:40 refresh: imported from sample"
+   ],
+   "closed": "2026-11-23 09:40"
+  },
+  {
+   "id": "T-0013",
+   "title": "Session widgets: fix export of rows with empty dates",
+   "kind": "task",
+   "status": "done",
+   "owner": "refresh",
+   "category": "session",
+   "links": [],
+   "notes": [],
+   "evidence": "09:10 to 10:30; 1 task done; PRs opened: 1",
+   "created": "2026-11-23 10:30",
+   "updated": "2026-11-23 10:30",
+   "updated_by": "refresh",
+   "source": "tx:session:c9d0e1f2",
+   "history": [
+    "2026-11-23 10:30 refresh: imported from sample"
+   ],
+   "closed": "2026-11-23 10:30"
+  },
+  {
+   "id": "T-0014",
+   "title": "Reviewed PR example-org/api#57: Paginate the search endpoint",
+   "kind": "task",
+   "status": "done",
+   "owner": "refresh",
+   "category": "pr-review",
+   "links": [
+    "https://github.com/example-org/api/pull/57"
+   ],
+   "notes": [],
+   "evidence": "Reviewed PR example-org/api#57: Paginate the search endpoint",
+   "created": "2026-11-23 15:15",
+   "updated": "2026-11-23 15:15",
+   "updated_by": "refresh",
+   "source": "gh:review:example-org/api#57:2026-11-23",
+   "history": [
+    "2026-11-23 15:15 refresh: imported from sample"
+   ],
+   "closed": "2026-11-23 15:15"
+  },
+  {
+   "id": "T-0015",
+   "title": "Merged PR example-org/widgets#106: Keep rows with empty dates in the export",
+   "kind": "task",
+   "status": "done",
+   "owner": "refresh",
+   "category": "pr",
+   "links": [
+    "https://github.com/example-org/widgets/pull/106"
+   ],
+   "notes": [],
+   "evidence": "Merged PR example-org/widgets#106: Keep rows with empty dates in the export",
+   "created": "2026-11-24 11:00",
+   "updated": "2026-11-24 11:00",
+   "updated_by": "refresh",
+   "source": "gh:pr:example-org/widgets#106:merged",
+   "history": [
+    "2026-11-24 11:00 refresh: imported from sample"
+   ],
+   "closed": "2026-11-24 11:00"
+  },
+  {
+   "id": "T-0016",
+   "title": "Closed issue example-org/widgets#104: Export drops rows with empty dates",
+   "kind": "task",
+   "status": "done",
+   "owner": "refresh",
+   "category": "issue",
+   "links": [
+    "https://github.com/example-org/widgets/issues/104"
+   ],
+   "notes": [],
+   "evidence": "Closed issue example-org/widgets#104: Export drops rows with empty dates",
+   "created": "2026-11-24 11:05",
+   "updated": "2026-11-24 11:05",
+   "updated_by": "refresh",
+   "source": "gh:issue:example-org/widgets#104:closed",
+   "history": [
+    "2026-11-24 11:05 refresh: imported from sample"
+   ],
+   "closed": "2026-11-24 11:05"
+  },
+  {
+   "id": "T-0017",
+   "title": "api: 2 commits (Add cursor to search results, …)",
+   "kind": "task",
+   "status": "done",
+   "owner": "refresh",
+   "category": "commit",
+   "links": [],
+   "notes": [],
+   "evidence": "Add cursor to search results; Document the cursor",
+   "created": "2026-11-24 16:40",
+   "updated": "2026-11-24 16:40",
+   "updated_by": "refresh",
+   "source": "git:api:2026-11-24",
+   "history": [
+    "2026-11-24 16:40 refresh: imported from sample"
+   ],
+   "closed": "2026-11-24 16:40"
+  },
+  {
+   "id": "T-0018",
+   "title": "Wrote the design note for offline sync",
+   "kind": "task",
+   "status": "done",
+   "owner": "docs",
+   "category": "doc",
+   "links": [
+    "/home/me/notes/offline-sync.md"
+   ],
+   "notes": [],
+   "evidence": "Wrote the design note for offline sync",
+   "created": "2026-11-25 10:20",
+   "updated": "2026-11-25 10:20",
+   "updated_by": "docs",
+   "source": "journal:5e6f7a8b:2026-11-25:1",
+   "history": [
+    "2026-11-25 10:20 docs: imported from sample"
+   ],
+   "closed": "2026-11-25 10:20"
+  },
+  {
+   "id": "T-0019",
+   "title": "Reviewed PR example-org/api#59: Cache the user lookup",
+   "kind": "task",
+   "status": "done",
+   "owner": "refresh",
+   "category": "pr-review",
+   "links": [
+    "https://github.com/example-org/api/pull/59"
+   ],
+   "notes": [],
+   "evidence": "Reviewed PR example-org/api#59: Cache the user lookup",
+   "created": "2026-11-25 14:00",
+   "updated": "2026-11-25 14:00",
+   "updated_by": "refresh",
+   "source": "gh:review:example-org/api#59:2026-11-25",
+   "history": [
+    "2026-11-25 14:00 refresh: imported from sample"
+   ],
+   "closed": "2026-11-25 14:00"
+  },
+  {
+   "id": "T-0020",
+   "title": "Built skill release-notes",
+   "kind": "task",
+   "status": "done",
+   "owner": "refresh",
+   "category": "tool",
+   "links": [],
+   "notes": [],
+   "evidence": "Write ~/.claude/skills/release-notes/SKILL.md",
+   "created": "2026-11-26 10:45",
+   "updated": "2026-11-26 10:45",
+   "updated_by": "refresh",
+   "source": "tx:tool:skill-release-notes:2026-11-26",
+   "history": [
+    "2026-11-26 10:45 refresh: imported from sample"
+   ],
+   "closed": "2026-11-26 10:45"
+  },
+  {
+   "id": "T-0021",
+   "title": "Planned the next milestone with the team",
+   "kind": "task",
+   "status": "done",
+   "owner": "main",
+   "category": "planning",
+   "links": [],
+   "notes": [],
+   "evidence": "Planned the next milestone with the team",
+   "created": "2026-11-26 15:30",
+   "updated": "2026-11-26 15:30",
+   "updated_by": "main",
+   "source": "ach:0002",
+   "history": [
+    "2026-11-26 15:30 main: imported from sample"
+   ],
+   "closed": "2026-11-26 15:30"
+  },
+  {
+   "id": "T-0022",
+   "title": "Rotated the staging deploy key",
+   "kind": "task",
+   "status": "done",
+   "owner": "main",
+   "category": "ops",
+   "links": [],
+   "notes": [],
+   "evidence": "Rotated the staging deploy key",
+   "created": "2026-11-27 12:00",
+   "updated": "2026-11-27 12:00",
+   "updated_by": "main",
+   "source": "ach:0003",
+   "history": [
+    "2026-11-27 12:00 main: imported from sample"
+   ],
+   "closed": "2026-11-27 12:00"
+  },
+  {
+   "id": "T-0023",
+   "title": "Session api: paginate the search endpoint",
+   "kind": "task",
+   "status": "done",
+   "owner": "refresh",
+   "category": "session",
+   "links": [],
+   "notes": [],
+   "evidence": "13:20 to 17:00; 2 tasks done",
+   "created": "2026-11-27 17:00",
+   "updated": "2026-11-27 17:00",
+   "updated_by": "refresh",
+   "source": "tx:session:3a4b5c6d",
+   "history": [
+    "2026-11-27 17:00 refresh: imported from sample"
+   ],
+   "closed": "2026-11-27 17:00"
+  },
+  {
+   "id": "T-0024",
+   "title": "Opened PR example-org/api#62: Add rate limit headers",
+   "kind": "task",
+   "status": "done",
+   "owner": "refresh",
+   "category": "pr",
+   "links": [
+    "https://github.com/example-org/api/pull/62"
+   ],
+   "notes": [],
+   "evidence": "Opened PR example-org/api#62: Add rate limit headers",
+   "created": "2026-11-30 09:30",
+   "updated": "2026-11-30 09:30",
+   "updated_by": "refresh",
+   "source": "gh:pr:example-org/api#62:opened",
+   "history": [
+    "2026-11-30 09:30 refresh: imported from sample"
+   ],
+   "closed": "2026-11-30 09:30"
+  },
+  {
+   "id": "T-0025",
+   "title": "Benchmarked the export with 100k rows and cut it from 3.2 s to 1.1 s by streaming",
+   "kind": "task",
+   "status": "done",
+   "owner": "main",
+   "category": "deep-dive",
+   "links": [],
+   "notes": [],
+   "evidence": "Benchmarked the export with 100k rows and cut it from 3.2 s to 1.1 s by streaming",
+   "created": "2026-11-30 13:10",
+   "updated": "2026-11-30 13:10",
+   "updated_by": "main",
+   "source": "journal:7b8c9d0e:2026-11-30:1",
+   "history": [
+    "2026-11-30 13:10 main: imported from sample"
+   ],
+   "closed": "2026-11-30 13:10"
+  },
+  {
+   "id": "T-0026",
+   "title": "widgets: 4 commits (Stream the export, …)",
+   "kind": "task",
+   "status": "done",
+   "owner": "refresh",
+   "category": "commit",
+   "links": [],
+   "notes": [],
+   "evidence": "Stream the export; Add benchmark; Fix lint; Bump version",
+   "created": "2026-11-30 18:00",
+   "updated": "2026-11-30 18:00",
+   "updated_by": "refresh",
+   "source": "git:widgets:2026-11-30",
+   "history": [
+    "2026-11-30 18:00 refresh: imported from sample"
+   ],
+   "closed": "2026-11-30 18:00"
+  },
+  {
+   "id": "T-0027",
+   "title": "Reviewed PR example-org/widgets#110: Dark mode for the report page",
+   "kind": "task",
+   "status": "done",
+   "owner": "refresh",
+   "category": "pr-review",
+   "links": [
+    "https://github.com/example-org/widgets/pull/110"
+   ],
+   "notes": [],
+   "evidence": "Reviewed PR example-org/widgets#110: Dark mode for the report page",
+   "created": "2026-12-01 10:15",
+   "updated": "2026-12-01 10:15",
+   "updated_by": "refresh",
+   "source": "gh:review:example-org/widgets#110:2026-12-01",
+   "history": [
+    "2026-12-01 10:15 refresh: imported from sample"
+   ],
+   "closed": "2026-12-01 10:15"
+  },
+  {
+   "id": "T-0028",
+   "title": "Opened issue example-org/api#63: Document the rate limit headers",
+   "kind": "task",
+   "status": "done",
+   "owner": "refresh",
+   "category": "issue",
+   "links": [
+    "https://github.com/example-org/api/issues/63"
+   ],
+   "notes": [],
+   "evidence": "Opened issue example-org/api#63: Document the rate limit headers",
+   "created": "2026-12-01 11:30",
+   "updated": "2026-12-01 11:30",
+   "updated_by": "refresh",
+   "source": "gh:issue:example-org/api#63:opened",
+   "history": [
+    "2026-12-01 11:30 refresh: imported from sample"
+   ],
+   "closed": "2026-12-01 11:30"
+  },
+  {
+   "id": "T-0029",
+   "title": "Updated the README quick start",
+   "kind": "task",
+   "status": "done",
+   "owner": "docs",
+   "category": "doc",
+   "links": [],
+   "notes": [],
+   "evidence": "docs session 8f9a0b1c task #2",
+   "created": "2026-12-01 16:50",
+   "updated": "2026-12-01 16:50",
+   "updated_by": "docs",
+   "source": "todo:8f9a0b1c:2",
+   "history": [
+    "2026-12-01 16:50 docs: imported from sample"
+   ],
+   "closed": "2026-12-01 16:50"
+  },
+  {
+   "id": "T-0030",
+   "title": "Merged PR example-org/api#62: Add rate limit headers",
+   "kind": "task",
+   "status": "done",
+   "owner": "refresh",
+   "category": "pr",
+   "links": [
+    "https://github.com/example-org/api/pull/62"
+   ],
+   "notes": [],
+   "evidence": "Merged PR example-org/api#62: Add rate limit headers",
+   "created": "2026-12-02 10:00",
+   "updated": "2026-12-02 10:00",
+   "updated_by": "refresh",
+   "source": "gh:pr:example-org/api#62:merged",
+   "history": [
+    "2026-12-02 10:00 refresh: imported from sample"
+   ],
+   "closed": "2026-12-02 10:00"
+  },
+  {
+   "id": "T-0031",
+   "title": "Released widgets 1.5",
+   "kind": "task",
+   "status": "done",
+   "owner": "main",
+   "category": "deploy",
+   "links": [],
+   "notes": [],
+   "evidence": "tagged v1.5.0, release notes published",
+   "created": "2026-12-02 14:20",
+   "updated": "2026-12-02 14:20",
+   "updated_by": "main",
+   "history": [
+    "2026-12-02 14:20 main: added"
+   ],
+   "closed": "2026-12-02 14:20"
+  },
+  {
+   "id": "T-0032",
+   "title": "Added a pre-commit hook for formatting",
+   "kind": "task",
+   "status": "done",
+   "owner": "main",
+   "category": "tooling",
+   "links": [],
+   "notes": [],
+   "evidence": "Added a pre-commit hook for formatting",
+   "created": "2026-12-03 11:40",
+   "updated": "2026-12-03 11:40",
+   "updated_by": "main",
+   "source": "journal:7b8c9d0e:2026-12-03:1",
+   "history": [
+    "2026-12-03 11:40 main: imported from sample"
+   ],
+   "closed": "2026-12-03 11:40"
+  },
+  {
+   "id": "T-0033",
+   "title": "Session widgets: stream the export",
+   "kind": "task",
+   "status": "done",
+   "owner": "refresh",
+   "category": "session",
+   "links": [],
+   "notes": [],
+   "evidence": "10:00 to 15:00; 2 tasks done; PRs opened: 1",
+   "created": "2026-12-03 15:00",
+   "updated": "2026-12-03 15:00",
+   "updated_by": "refresh",
+   "source": "tx:session:7b8c9d0e",
+   "history": [
+    "2026-12-03 15:00 refresh: imported from sample"
+   ],
+   "closed": "2026-12-03 15:00"
+  },
+  {
+   "id": "T-0034",
+   "title": "Cleaned up stale branches in both repos",
+   "kind": "task",
+   "status": "done",
+   "owner": "main",
+   "category": "task",
+   "links": [],
+   "notes": [],
+   "evidence": "14 merged branches deleted",
+   "created": "2026-12-04 12:00",
+   "updated": "2026-12-04 12:00",
+   "updated_by": "main",
+   "history": [
+    "2026-12-04 12:00 main: added"
+   ],
+   "closed": "2026-12-04 12:00"
+  },
+  {
+   "id": "T-0035",
+   "title": "Reply to the question about the export format",
+   "kind": "reply",
+   "status": "open",
+   "owner": "main",
+   "category": "comms",
+   "links": [],
+   "notes": [
+    "asked in the project chat"
+   ],
+   "created": "2026-12-02 09:00",
+   "updated": "2026-12-02 09:00",
+   "updated_by": "main",
+   "history": [
+    "2026-12-02 09:00 main: added"
+   ]
+  },
+  {
+   "id": "T-0036",
+   "title": "Send the benchmark numbers to the team",
+   "kind": "promise",
+   "status": "open",
+   "owner": "main",
+   "category": "task",
+   "links": [],
+   "notes": [],
+   "created": "2026-12-03 10:00",
+   "updated": "2026-12-03 10:00",
+   "updated_by": "main",
+   "history": [
+    "2026-12-03 10:00 main: added"
+   ]
+  },
+  {
+   "id": "T-0037",
+   "title": "Design review of offline sync",
+   "kind": "waiting",
+   "status": "waiting",
+   "owner": "docs",
+   "category": "doc",
+   "links": [],
+   "notes": [
+    "review booked for next week"
+   ],
+   "created": "2026-11-28 15:00",
+   "updated": "2026-11-28 15:00",
+   "updated_by": "docs",
+   "history": [
+    "2026-11-28 15:00 docs: added"
+   ]
+  },
+  {
+   "id": "T-0038",
+   "title": "Add tests for the rate limit headers",
+   "kind": "task",
+   "status": "open",
+   "owner": "main",
+   "category": "task",
+   "links": [
+    "https://github.com/example-org/api/issues/63"
+   ],
+   "notes": [],
+   "created": "2026-12-04 09:30",
+   "updated": "2026-12-04 09:30",
+   "updated_by": "main",
+   "history": [
+    "2026-12-04 09:30 main: added"
+   ],
+   "due": "2026-12-07"
+  },
+  {
+   "id": "T-0039",
+   "title": "Write the migration guide for 2.0",
+   "kind": "task",
+   "status": "in_progress",
+   "owner": "docs",
+   "category": "doc",
+   "links": [],
+   "notes": [],
+   "created": "2026-12-04 16:00",
+   "updated": "2026-12-04 16:00",
+   "updated_by": "docs",
+   "history": [
+    "2026-12-04 16:00 docs: added"
+   ]
+  },
+  {
+   "id": "T-0040",
+   "title": "Triage the open bug reports",
+   "kind": "task",
+   "status": "open",
+   "owner": "review",
+   "category": "task",
+   "links": [],
+   "notes": [],
+   "created": "2026-11-29 11:00",
+   "updated": "2026-11-29 11:00",
+   "updated_by": "review",
+   "history": [
+    "2026-11-29 11:00 review: added"
+   ]
+  },
+  {
+   "id": "T-0041",
+   "title": "Fix the flaky upload test on CI",
+   "kind": "task",
+   "status": "open",
+   "owner": "review",
+   "category": "task",
+   "links": [
+    "https://github.com/example-org/widgets/issues/111"
+   ],
+   "notes": [],
+   "created": "2026-12-05 10:30",
+   "updated": "2026-12-05 10:30",
+   "updated_by": "review",
+   "history": [
+    "2026-12-05 10:30 review: added"
+   ]
+  }
+ ]
+}

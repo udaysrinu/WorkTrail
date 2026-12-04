@@ -1,0 +1,16 @@
+This project is licensed under the MIT License (see LICENSE). It bundles two third-party
+components, unmodified, in dashboard/vendor/. Their licenses travel with them.
+
+Apache ECharts 6.1.0 (dashboard/vendor/echarts-6.1.0.min.js)
+  Licensed under the Apache License, Version 2.0: dashboard/vendor/echarts-6.1.0.LICENSE
+  Its NOTICE (dashboard/vendor/echarts-6.1.0.NOTICE):
+
+  Apache ECharts
+  Copyright 2017-2026 The Apache Software Foundation
+
+  This product includes software developed at
+  The Apache Software Foundation (https://www.apache.org/).
+
+Radix Colors 3.0.0 (dashboard/vendor/radix-colors-3.0.0.css, copied from @radix-ui/colors)
+  Copyright (c) 2021 Radix
+  Licensed under the MIT License: dashboard/vendor/radix-colors-3.0.0.LICENSE

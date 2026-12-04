@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>Work log</title>
+<!-- Built by todo.py worklog() from dashboard/: template.html, dashboard.css, dashboard.js and vendor/ (Apache ECharts 6.1.0, Apache-2.0; Radix Colors 3.0.0, MIT; see vendor/*.LICENSE). -->
+<!-- Theme before first paint: ?theme= or #theme= (light, dark, auto) for this load only, else the saved choice, else the OS setting. -->
+<script>(()=>{let m='auto';try{m=localStorage.getItem('worklog-theme')||m}catch(_){}const f=/[?#&]theme=(light|dark|auto)\b/.exec(location.search+location.hash);if(f)m=f[1];if(!/^(light|dark|auto)$/.test(m))m='auto';const r=document.documentElement;r.dataset.mode=m;r.classList.toggle('dark',m==='dark'||m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)})()</script>
+<style>%%vendor/radix-colors-3.0.0.css%%</style>
+<style>%%dashboard.css%%</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-l" viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></symbol>
+<symbol id="i-r" viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></symbol>
+<symbol id="i-s" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.4 10.4 3.1 3.1"/></symbol>
+<symbol id="i-ok" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></symbol>
+<symbol id="i-x" viewBox="0 0 16 16"><path d="m4.5 4.5 7 7m0-7-7 7"/></symbol>
+<symbol id="i-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.75"/><path d="M8 5v3.25l2 1.25"/></symbol>
+<symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.25c0-.7-.55-1.25-1.25-1.25h-5.5c-.7 0-1.25.55-1.25 1.25v5.5c0 .7.55 1.25 1.25 1.25H4"/></symbol>
+<symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.75"/><path d="M8 1.75v1.5M8 12.75v1.5M1.75 8h1.5M12.75 8h1.5M3.6 3.6l1.05 1.05M11.35 11.35l1.05 1.05M3.6 12.4l1.05-1.05M11.35 4.65l1.05-1.05"/></symbol>
+<symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.25 9.6A5.5 5.5 0 0 1 6.4 2.75a5.5 5.5 0 1 0 6.85 6.85Z"/></symbol>
+<symbol id="i-auto" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.75"/><path d="M8 2.25v11.5a5.75 5.75 0 0 0 0-11.5Z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+<header class="wrap top"><div><h1>Work log</h1><p id="gen"></p></div>
+<button class="btn" id="theme" type="button"><svg class="ic" aria-hidden="true"><use href="#i-auto"/></svg><span>Auto</span></button></header>
+<section class="wrap rf" id="rf" aria-label="Data refresh status" hidden></section>
+<div class="bar" id="bar"><div class="wrap" role="search">
+<label class="srch"><svg class="ic" aria-hidden="true"><use href="#i-s"/></svg><input type="search" id="q" placeholder="Search titles, IDs, evidence" aria-label="Search"></label>
+<span class="grp per"><button class="nav" id="prev" type="button" aria-label="Previous period" title="Previous period"><svg class="ic" aria-hidden="true"><use href="#i-l"/></svg></button><select id="period" aria-label="Period"></select><button class="nav" id="next" type="button" aria-label="Next period" title="Next period"><svg class="ic" aria-hidden="true"><use href="#i-r"/></svg></button></span>
+<span class="dates"><label>From <input type="date" id="from"></label><label>To <input type="date" id="to"></label></span>
+<select id="who" aria-label="Session"><option value="">All sessions</option></select>
+<select id="src" aria-label="Source"><option value="">All sources</option></select>
+<span class="fst" id="fst" aria-live="polite"></span>
+<button class="clear" id="clear" type="button">Clear filters</button>
+</div></div>
+<main class="wrap">
+<p class="band" id="band" aria-live="polite"></p>
+<section class="panel" aria-labelledby="fh">
+<div class="fighead"><h2 id="fh">Done per week <span class="n" id="fsub"></span></h2>
+<div class="seg" id="gran" role="group" aria-label="Bar size"><button type="button" data-g="day">Days</button><button type="button" data-g="week">Weeks</button><button type="button" data-g="month">Months</button></div></div>
+<p class="sum" id="fsum" aria-live="polite"></p>
+<div class="chips" id="chips" role="group" aria-label="Kinds of work shown. Click to hide or show a kind, Shift-click to show only that kind."></div>
+<div class="chart" id="bars" tabindex="0" role="group"></div>
+<p class="hint">Drag the slider or its handles to see other weeks. Click a bar to list its work below. With the chart focused, the arrow keys step through bars and Enter opens one.</p>
+<div class="foot"><div class="most" id="most" hidden></div>
+<details class="tv" id="tv"><summary>Show these numbers as a table</summary><div id="tvb"></div></details></div>
+</section>
+<section class="panel" aria-labelledby="ch">
+<div class="fighead"><h2 id="ch">Done per day <span class="n" id="csub"></span></h2><div class="seg" id="years" role="group" aria-label="Year"></div></div>
+<div class="calwrap" id="calwrap"><div class="chart" id="cal" tabindex="0" role="group"></div></div>
+<div class="scale" id="scale"></div>
+</section>
+<section class="panel" id="day" aria-labelledby="dayh" tabindex="-1" hidden>
+<div class="fighead"><h2 id="dayh"></h2><p class="cp"><span id="dcopied" aria-live="polite"></span><span class="grp"><button class="nav" id="dprev" type="button"><svg class="ic" aria-hidden="true"><use href="#i-l"/></svg></button><button class="nav" id="dnext" type="button"><svg class="ic" aria-hidden="true"><use href="#i-r"/></svg></button></span><button class="btn" id="dcopy" type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copy as text</button></p></div>
+<p class="sum" id="days"></p>
+<p class="dc" id="dayc"></p>
+<div class="groups" id="dayl"></div>
+</section>
+<div class="cols">
+<aside class="panel" id="openp" aria-labelledby="oh"><div class="fighead"><h2 id="oh">Open <span class="n" id="on"></span></h2></div><div class="groups" id="open"></div></aside>
+<section class="panel" id="donep" aria-labelledby="dh2"><div class="fighead"><h2 id="dh2">Done work <span class="n" id="dn"></span></h2><p class="cp"><span id="copied" aria-live="polite"></span><button class="btn" id="copy" type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copy as text</button></p></div><div id="tl"></div><button class="btn older" id="older" type="button" hidden></button></section>
+</div>
+</main>
+<p class="sr" id="sr" aria-live="polite"></p>
+<noscript><p class="wrap">This page needs JavaScript. WORKLOG.md has the same done work as plain text.</p></noscript>
+<script>%%vendor/echarts-6.1.0.min.js%%</script>
+<script type="application/json" id="data">%%DATA%%</script>
+<script>%%dashboard.js%%</script>
+</body></html>

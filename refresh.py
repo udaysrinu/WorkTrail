@@ -99,6 +99,8 @@ def src_git(c, lo, hi, out):
     if not c['cfg'].get('repos'):
         raise Failed('error: config.json "repos" (the folder holding your git repos) is not set')
     root = os.path.expanduser(c['cfg']['repos'])
+    if not os.path.isdir(root):  # a detached volume must not read as 'no commits' (the watermark would skip them)
+        raise Failed(f'error: repos folder {root} is not there')
     repos = sorted({os.path.dirname(g) for d in range(1, 4) for g in glob.glob(os.path.join(glob.escape(root), *['*'] * d, '.git'))},
                    key=lambda r: (any(a in r for a in c['cfg'].get('repos_archive', [])), r))  # a commit in two clones counts once, for the live (non-archive) copy
     git = lambda r, *a: subprocess.run(['git', '-C', r, *a], capture_output=True, text=True, timeout=120)
@@ -346,7 +348,7 @@ def render_turns(ts):
             out.append(f'  DONE: {squash(t["reply"], 1200)}')
         if ids:
             out.append(f'  TOUCHED: {" ".join(ids)}')
-    return scrub_secrets('\n'.join(out))  # pasted secrets never reach the model, nor the link check
+    return scrub_secrets(scrub_urls('\n'.join(out)))  # credential URLs and pasted secrets never reach the model, nor the link check
 
 
 def arts(text):
@@ -613,6 +615,10 @@ def selftest():
         src_git(c, TODAY.isoformat(), (TODAY + dt.timedelta(days=1)).isoformat(), lambda fn: f)
         row = json.loads(open(f).read())
         assert 'ACME' in row['title'] and row['category'] == 'commit', 'work home rows must stay unscrubbed'
+        try:
+            src_git(dict(c, cfg=dict(repos=os.path.join(tmp, 'gone'))), TODAY.isoformat(), TODAY.isoformat(), lambda fn: f); raise AssertionError('missing repos ok')
+        except Failed as e:
+            assert 'not there' in str(e)
         cs = dict(cfg=dict(sensitive=['finances']))
         assert is_sensitive(cs, 'finances') and is_sensitive(cs, 'finances-sub') and not is_sensitive(cs, 'financesx'), 'sensitive by prefix'
         assert private_clean(dict(cfg={}), 'x', 'paid 500 rupees, 12k and 12 percent', '')[0] == 'paid [n], [n] and [n]', 'scrub gaps'
@@ -634,16 +640,16 @@ def selftest():
         d = os.path.join(PROJECTS, '-home-me-widgets'); os.makedirs(d)  # a Claude Code transcript: one ask, one reply, one URL touched
         tx = os.path.join(d, 's1.jsonl')
         open(tx, 'w').write(''.join(json.dumps(m) + '\n' for m in (
-            dict(type='user', timestamp='2026-11-20T09:00:00Z', message=dict(content='add the export, token=hunter2')),
+            dict(type='user', timestamp='2026-11-20T09:00:00Z', message=dict(content='add the export, token=hunter2, see https://u:pw@files.example/x')),
             dict(type='assistant', timestamp='2026-11-20T09:05:00Z', message=dict(content=[
                 dict(type='tool_use', input=dict(command='gh pr view https://github.com/example-org/widgets/pull/12')),
                 dict(type='text', text='Done: export added.')])))))
         os.utime(tx, (time.time() - 7200,) * 2)
         st = dict(journal_since='2026-11-19 00:00')
         ts, final = new_turns(dict(cfg={}, journal_tools=[]), st)
-        assert [(t['ask'], t['reply'], t['proj'], t['ids']) for t in ts] == [('add the export, [secret removed]', 'Done: export added.', 'widgets',
-                                                                             {'https://github.com/example-org/widgets/pull/12'})], ts
-        assert final == {tx: os.path.getsize(tx)} and 'ASK: add the export' in render_turns(ts), final
+        assert [(t['ask'], t['reply'], t['proj'], t['ids']) for t in ts] == [('add the export, [secret removed] see https://u:pw@files.example/x', 'Done: export added.',
+                                                                             'widgets', {'https://github.com/example-org/widgets/pull/12'})], ts
+        assert final == {tx: os.path.getsize(tx)} and 'ASK: add the export' in render_turns(ts) and 'u:pw' not in render_turns(ts), final
         T = lambda k, hr: dict(t=TM.parse(f'2026-11-20 {hr:02d}:00'), kind='ask', ask=f'ask {k}', reply='ok', ids=set(), i=k)
         cv = dict(tool='kiro', cid='c1', workspace='/x', updated=time.time() - 7200, end=3, turns=[T(0, 9), T(2, 11)], proj='x', sid='kc1')
         old_cv = dict(cv, cid='c0', turns=[T(0, 8)], end=1)  # untouched since journal_since: never sent
@@ -700,6 +706,7 @@ def main():
         return fatal(f'{cfgf} is not valid JSON ({e}); fix it and re-run')
     for k, v in (cfg.get('env') or {}).items():  # settings for the import scripts (e.g. GH_HOST, TRACKER_KIRO_DB); a real env var wins
         os.environ.setdefault(k, str(v))
+    globals()['PROJECTS'] = os.path.join(os.path.expanduser(os.environ.get('CLAUDE_CONFIG_DIR') or '~/.claude'), 'projects')  # as the importers see it
     if cfg.get('artifacts'):  # extra artifact id patterns for the journal's merge check (e.g. a tracker's ticket key)
         globals()['ART'] = re.compile(ART_BASE + '|' + cfg['artifacts'])
     private = cfg.get('profile') == 'personal'

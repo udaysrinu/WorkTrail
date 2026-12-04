@@ -24,9 +24,8 @@ def text_of(c):
     return ' '.join(b.get('text', '') for b in c or [] if isinstance(b, dict) and b.get('type') == 'text')
 
 
-def scan(paths, start, end, seen, s, ev, tag):
-    """Fold one session's files (top-level + subagents) into its summary s and the built-file rows ev."""
-    tool_dirs = tuple(os.path.expanduser(p) for p in TM.config().get('tool_dirs') or ['~/.claude/skills/', '~/.claude/bin/'])
+def scan(paths, start, end, seen, s):
+    """Fold one session's files (top-level + subagents) into its summary s (new files written: s['built'])."""
     for path in paths:
         pend = {}
         for ln in open(path, errors='replace'):
@@ -66,7 +65,7 @@ def scan(paths, start, end, seen, s, ev, tag):
                         if re.search(r'\bgh\s+pr\s+create\b', cmd):
                             s['prs'] += 1; s['links'].update(GH.findall(res))
                     elif name == 'Write' and 'created successfully' in res:
-                        built(when, str(inp.get('file_path') or ''), tool_dirs, ev, tag)
+                        s['built'].append((when, str(inp.get('file_path') or '')))
 
 
 def built(ts, p, tool_dirs, ev, tag):
@@ -97,14 +96,17 @@ def main(out, start_day, end_day):
             tops += [(f, d) for f in glob.glob(os.path.join(glob.escape(ROOT), glob.escape(d), '*.jsonl')) if os.path.getmtime(f) >= t0]
     first = lambda f: next((m[1] for ln in open(f, errors='replace') if (m := re.search(r'"timestamp":\s*"([^"]+)"', ln))), '9')
     seen, ev, rows = set(), {}, []
+    tool_dirs = tuple(os.path.expanduser(p) for p in TM.config().get('tool_dirs') or ['~/.claude/skills/', '~/.claude/bin/'])
     for f, d in sorted(tops, key=lambda x: first(x[0])):
         sid, proj = os.path.basename(f)[:-6], TM.label(d)
-        s = dict(first=None, last=None, ask=None, title=None, links=collections.Counter(), tasks={}, done=[], commits=0, prs=0)
+        s = dict(first=None, last=None, ask=None, title=None, links=collections.Counter(), tasks={}, done=[], commits=0, prs=0, built=[])
         subs = sorted(glob.glob(os.path.join(glob.escape(os.path.dirname(f)), glob.escape(sid), 'subagents', '*.jsonl')))
-        scan([f] + subs, start, end, seen, s, ev, f'{proj}/{sid[:8]}')
+        scan([f] + subs, start, end, seen, s)
         ask = s['ask'] or s['title'] or '(no user prompt)'
         if not s['first'] or SECURITY.match(ask):  # nothing in the window, or a headless security-review run (not the user's own work)
             continue
+        for when, p in s['built']:
+            built(when, p, tool_dirs, ev, f'{proj}/{sid[:8]}')
         bits = ([f"title: {s['title'][:90]}"] if s['title'] else []) + \
                ([f"{len(s['done'])} tasks done (" + '; '.join(x[:60] for x in s['done'][-3:]) + ')'] if s['done'] else []) + \
                ([f"commits: {s['commits']}"] if s['commits'] else []) + ([f"PRs opened: {s['prs']}"] if s['prs'] else [])
@@ -140,7 +142,9 @@ def selftest():
                  U('2026-11-20T09:30:05Z', [res('3', '[main 1a2b3c4] Add export'), res('4', pr)]),
                  A('2026-11-20T09:31:00Z', use('5', 'TaskUpdate', taskId='1', status='completed')), U('2026-11-20T09:31:01Z', [res('5', 'Updated')])]
         open(os.path.join(d, 's1.jsonl'), 'w').write(''.join(json.dumps(x) + '\n' for x in lines))
-        open(os.path.join(d, 's2.jsonl'), 'w').write(json.dumps(U('2026-11-20T10:00:00Z', 'You are a security expert. Review...')) + '\n')
+        open(os.path.join(d, 's2.jsonl'), 'w').write(''.join(json.dumps(x) + '\n' for x in (U('2026-11-20T10:00:00Z', 'You are a security expert. Review...'),
+            A('2026-11-20T10:01:00Z', use('9', 'Write', file_path='/srv/notes/security-deep-dive.md', content='x')),
+            U('2026-11-20T10:01:01Z', [res('9', 'File created successfully at: security-deep-dive.md')]))))
         out = os.path.join(tmp, 'out.jsonl')
         import contextlib, io
         with contextlib.redirect_stdout(io.StringIO()):

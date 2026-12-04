@@ -3,6 +3,7 @@
 
 Rows, keyed so a re-run dedupes:  PRs you opened (gh:pr:<owner/repo>#<n>:opened) and that were merged (...:merged), issues you
 opened (gh:issue:...:opened) and closed yourself (...:closed), and PRs of others you reviewed (gh:review:...:<day>, one per PR per day).
+Search has no "closed by" qualifier, so closures come from issues you were involved in (author, assignee, commenter, mentioned).
 The window is [LO, HI) by date, through the search API (`gh api search/issues`, 1000 results per query at most), plus one call
 per reviewed PR (its reviews) and per closed issue (who closed it). Only GET requests. Needs `gh auth login`; for GitHub
 Enterprise set GH_HOST (config.json "env").

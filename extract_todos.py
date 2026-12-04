@@ -64,6 +64,10 @@ def extract(path):
                     if inp.get('status') == 'completed':
                         k['completed_at'] = loc(tt)
                 elif name == 'TodoWrite':
+                    keep = {(td.get('content') or '').strip() for td in inp.get('todos') or [] if isinstance(td, dict)}
+                    for x in tasks.values():  # a snapshot replaces the list: an unfinished task left out of it was removed
+                        if x['tool'] == 'todowrite' and x['subject'] not in keep and x['status'] != 'completed':
+                            x['status'] = 'deleted'
                     for td in inp.get('todos') or []:
                         key = (td.get('content') or '').strip() if isinstance(td, dict) else ''
                         if not key:
@@ -118,6 +122,8 @@ def selftest():
             call(now, 'u', 'TaskUpdate', taskId='1', status='completed')
         old = call('2026-01-05T09:00:00Z', '1', 'TaskCreate', subject='Old idea') + \
             call('2026-01-05T09:01:00Z', 't', 'TodoWrite', todos=[dict(content='Ship it', status='completed'), dict(content='Later', status='pending')])
+        live += call(now, 'w1', 'TodoWrite', todos=[dict(content='Draft', status='pending'), dict(content='Dropped idea', status='pending')]) + \
+            call(now, 'w2', 'TodoWrite', todos=[dict(content='Draft', status='in_progress')])
         for name, ls in (('live', live), ('old', old)):
             open(os.path.join(d, name + '.jsonl'), 'w').write(''.join(json.dumps(x) + '\n' for x in ls))
         out = os.path.join(tmp, 'todos.jsonl')
@@ -129,6 +135,7 @@ def selftest():
         assert rs['todo:live:2']['title'] == 'Add tests, [secret removed]' and rs['todo:old:1']['status'] == 'deleted', rs
         assert rs['todo:old:10001']['title'] == 'Ship it' and rs['todo:old:10002']['status'] == 'deleted', rs
         assert rs['todo:live:1']['evidence'] == 'widgets session live task #1', rs['todo:live:1']
+        assert rs['todo:live:10001']['status'] == 'open' and rs['todo:live:10002']['status'] == 'deleted', 'TodoWrite removal'
         print('selftest ok')
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

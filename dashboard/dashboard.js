@@ -103,15 +103,17 @@ function shifted(dir, unit) {
   const A = dn(a), Z = dn(b), toNow = b === today;
   let r;
   if (unit === 'day' && A === Z) r = [ds(A + dir), ds(A + dir)];   // the day panel steps days, even on a Monday or the 1st
+  else if (unit === 'week' && wd(A) === 0) r = [ds(A + 7 * dir), ds(A + 7 * dir + 6)];   // a week that starts on the 1st is still a week
   else if (a.endsWith('-01-01') && (b === a.slice(0, 4) + '-12-31' || toNow && b.startsWith(a.slice(0, 4)))) { const y = +a.slice(0, 4) + dir; r = [y + '-01-01', y + '-12-31']; }
   else if (a.endsWith('-01') && (b === monthEnd(a) || toNow && b.startsWith(a.slice(0, 7)))) { const m = mi(A) + dir; r = [ds(m2d(m)), ds(m2d(m + 1) - 1)]; }
   else if (wd(A) === 0 && (Z === A + 6 || toNow && wk(Z) === A)) r = [ds(A + 7 * dir), ds(A + 7 * dir + 6)];
   else { const L = Z - A + 1; r = [ds(A + L * dir), ds(Z + L * dir)]; }
   return r[0] > today || dn(r[1]) < FIRST ? null : [r[0], r[1] > today ? today : r[1]];
 }
+const unitOf = () => /week/.test($('#period').value) ? 'week' : undefined;   // This week / Last week step weeks
 const syncPeriod = () => {
   const p = PERIODS.find(p => p[2] === F.from && p[3] === F.to); $('#period').value = p ? p[0] : 'custom';
-  $('#prev').disabled = !shifted(-1); $('#next').disabled = !shifted(1);
+  $('#prev').disabled = !shifted(-1, unitOf()); $('#next').disabled = !shifted(1, unitOf());
 };
 $('#gen').textContent = `${CFG.subtitle ? CFG.subtitle + ' ' : ''}Updated ${fy(D.generated)}, ${D.generated.slice(11, 16)}. All times are ${CFG.tz || 'local'}.`;
 // Refresh status (todo.py refresh_status(): import/state.json + refresh.log). Staleness is judged when the page is viewed, not rendered.
@@ -180,8 +182,8 @@ $('#who').onchange = e => { F.who = e.target.value; render(); };
 $('#period').onchange = e => { const p = PERIODS.find(p => p[0] === e.target.value); p[2] != null ? setRange(p[2], p[3]) : syncPeriod(); };
 $('#from').onchange = e => setRange(e.target.value, F.to);
 $('#to').onchange = e => setRange(F.from, e.target.value);
-$('#prev').onclick = () => { const r = shifted(-1); if (r) setRange(...r); };
-$('#next').onclick = () => { const r = shifted(1); if (r) setRange(...r); };
+$('#prev').onclick = () => { const r = shifted(-1, unitOf()); if (r) setRange(...r); };
+$('#next').onclick = () => { const r = shifted(1, unitOf()); if (r) setRange(...r); };
 $('#clear').onclick = () => { Object.assign(F, {q: '', who: '', src: ''}); F.hide.clear(); $('#q').value = $('#who').value = $('#src').value = ''; setRange('', ''); };
 document.querySelectorAll('#gran [data-g]').forEach(b => b.onclick = () => { F.gran = b.dataset.g; drawBars(lastDone); });
 
@@ -611,7 +613,7 @@ function render() {
   chips.forEach((b, i) => { b.querySelector('.n').textContent = num(n[i]); b.setAttribute('aria-pressed', String(!F.hide.has(i))); });
   const done = pre.filter(shown), all = doneAll.filter(x => base(x) && shown(x));
   const open = items.filter(x => OPEN.has(x.status) && base(x) && shown(x));   // open items ignore the date range
-  const prev = shifted(-1), prevN = prev ? all.filter(x => x.day >= prev[0] && x.day <= prev[1]).length : 0;
+  const prev = shifted(-1, unitOf()), prevN = prev ? all.filter(x => x.day >= prev[0] && x.day <= prev[1]).length : 0;
   band(all, open); drawBars(done); summary(done, prev, prevN); topWork(done); drawCal(all); dayPanel(done); openList(open); timeline(done);
   $('#clear').disabled = !(F.q || F.who || F.src || F.from || F.to || F.hide.size);
   $('#fst').textContent = F.hide.size ? `${F.hide.size} kind${F.hide.size === 1 ? '' : 's'} hidden` : '';   // the chips scroll away; the bar keeps saying so

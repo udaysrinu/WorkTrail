@@ -396,6 +396,8 @@ def demo():
         for k in days(x):
             x[k] = (dt.date.fromisoformat(x[k][:10]) + shift).isoformat() + x[k][10:]
     with store(True) as d:
+        if d['items']:  # re-checked under the lock: a session that just wrote its first item keeps it
+            sys.exit(f'{DIR} already has a todo.json; demo writes only to a new home')
         d.clear(); d.update(db)
     print(os.path.join(DIR, 'dashboard.html'))
 
